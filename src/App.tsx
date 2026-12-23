@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useRoom } from './hooks/useRoom';
 import { useTheme } from './hooks/useTheme';
 import { HomeView } from './components/HomeView';
@@ -90,6 +90,7 @@ export default function App() {
   const direction = directionRef.current;
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="app-shell">
       <AnimatePresence mode="wait" custom={direction} initial={false}>
         <motion.div
@@ -149,5 +150,6 @@ export default function App() {
 
       <Toast message={toastMessage} />
     </main>
+    </MotionConfig>
   );
 }
