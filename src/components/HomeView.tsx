@@ -623,6 +623,9 @@ export function HomeView({
                         </button>
                       </div>
                     ))}
+                    <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', lineHeight: 1.4, marginTop: 2 }}>
+                      Doporučení se řídí podle vybraných titulů. Obecné filtry jsou dočasně skryté.
+                    </p>
                   </div>
                 )}
 
@@ -685,12 +688,15 @@ export function HomeView({
                     {similarResults.length > 0 && (
                       <div
                         style={{
+                          position: 'relative',
+                          zIndex: 30,
                           marginTop: 8,
                           borderRadius: 16,
                           background: 'var(--surface)',
                           border: '1px solid var(--separator)',
                           boxShadow: 'var(--shadow-soft)',
-                          overflow: 'hidden',
+                          maxHeight: 280,
+                          overflowY: 'auto',
                         }}
                       >
                         {similarResults.map((item, idx) => (

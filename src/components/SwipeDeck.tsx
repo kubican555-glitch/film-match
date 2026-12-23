@@ -179,14 +179,15 @@ function SwipeCard({
     <motion.div
       variants={cardExitVariants}
       className="shimmer-bg"
+      aria-hidden={!isTop}
       style={{
         position: 'absolute',
         inset: 0,
         borderRadius: 24,
         overflow: 'hidden',
         boxShadow: isTop
-          ? '0 22px 48px rgba(0, 0, 0, 0.72), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1)'
-          : '0 14px 30px rgba(0, 0, 0, 0.65), inset 0 0 0 0.5px rgba(255, 255, 255, 0.16)',
+          ? 'var(--shadow-card), inset 0 0 0 0.5px var(--highlight-inset)'
+          : 'var(--shadow-soft), inset 0 0 0 0.5px var(--highlight-inset)',
         transformOrigin: isTop ? '50% 80%' : '50% 100%',
         x: isTop ? cardX : 0,
         y: isTop ? cardY : behindY,
