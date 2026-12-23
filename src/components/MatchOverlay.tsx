@@ -33,6 +33,9 @@ export function MatchOverlay({
     <AnimatePresence>
       {movie && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Je to match"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -51,6 +51,8 @@ export function BottomSheet({
         >
           <motion.div
             className="sheet-panel"
+            role="dialog"
+            aria-modal="true"
             style={{ maxHeight }}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}

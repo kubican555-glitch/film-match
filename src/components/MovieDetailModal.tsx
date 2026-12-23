@@ -167,11 +167,13 @@ export function MovieDetailModal({ movie, providersMeta, onClose, onWatchedChang
             }}
           >
             <div>
-              <h3 style={{ fontSize: '1.375rem', fontWeight: 700, lineHeight: 1.2 }}>{mainTitle}</h3>
               {czSubtitle && (
-                <div style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', fontWeight: 500, marginTop: 4 }}>
-                  {czSubtitle}
-                </div>
+                <>
+                  <h3 style={{ fontSize: '1.375rem', fontWeight: 700, lineHeight: 1.2 }}>{mainTitle}</h3>
+                  <div style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', fontWeight: 500, marginTop: 4 }}>
+                    {czSubtitle}
+                  </div>
+                </>
               )}
 
               <div

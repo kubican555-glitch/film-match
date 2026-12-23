@@ -441,7 +441,7 @@ export function HomeView({
       </header>
 
       {/* Primary Navigation Segmented Control */}
-      <nav className="segmented outer" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
+      <nav className="segmented outer" role="tablist" aria-label="Hlavní navigace" style={{ gridTemplateColumns: '1fr 1fr 1fr' }}>
         {(
           [
             { key: 'create', label: 'Nový výběr', icon: IconPlus },
@@ -454,6 +454,8 @@ export function HomeView({
             <button
               key={key}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => {
                 setTab(key);
                 if (key === 'history') {
@@ -477,7 +479,7 @@ export function HomeView({
         })}
       </nav>
 
-      {error && <div className="error-banner">{error}</div>}
+      {error && tab !== 'history' && <div className="error-banner" role="alert">{error}</div>}
 
       {/* Tab Content */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
@@ -1014,44 +1016,54 @@ export function HomeView({
                             </div>
 
                             {/* Year Range */}
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                              <div>
-                                <label className="section-hint" style={{ display: 'block', marginBottom: 6 }}>
-                                  Rok od
-                                </label>
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  className="input-field tabular"
-                                  value={minYearText}
-                                  onChange={(e) => setMinYearText(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-                                  placeholder="2010"
-                                />
+                            <div>
+                              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                                <div>
+                                  <label htmlFor="filter-year-from" className="section-hint" style={{ display: 'block', marginBottom: 6 }}>
+                                    Rok od
+                                  </label>
+                                  <input
+                                    id="filter-year-from"
+                                    type="text"
+                                    inputMode="numeric"
+                                    className="input-field tabular"
+                                    value={minYearText}
+                                    onChange={(e) => setMinYearText(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+                                    placeholder="2010"
+                                  />
+                                </div>
+                                <div>
+                                  <label htmlFor="filter-year-to" className="section-hint" style={{ display: 'block', marginBottom: 6 }}>
+                                    Rok do
+                                  </label>
+                                  <input
+                                    id="filter-year-to"
+                                    type="text"
+                                    inputMode="numeric"
+                                    className="input-field tabular"
+                                    value={maxYearText}
+                                    onChange={(e) => setMaxYearText(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+                                    placeholder="2026"
+                                  />
+                                </div>
                               </div>
-                              <div>
-                                <label className="section-hint" style={{ display: 'block', marginBottom: 6 }}>
-                                  Rok do
-                                </label>
-                                <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  className="input-field tabular"
-                                  value={maxYearText}
-                                  onChange={(e) => setMaxYearText(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-                                  placeholder="2026"
-                                />
-                              </div>
+                              {minYearText.length === 4 && maxYearText.length === 4 && Number(minYearText) > Number(maxYearText) && (
+                                <p role="alert" style={{ marginTop: 6, fontSize: 12, fontWeight: 600, color: 'var(--pass)' }}>
+                                  Rok od nemůže být větší než rok do.
+                                </p>
+                              )}
                             </div>
 
                             {/* Min Rating */}
                             <div>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                                <span className="section-heading">Minimální hodnocení</span>
+                                <label htmlFor="filter-min-rating" className="section-heading">Minimální hodnocení</label>
                                 <span className="tabular" style={{ fontWeight: 700, color: 'var(--gold)' }}>
                                   {minRating.toFixed(1)}
                                 </span>
                               </div>
                               <input
+                                id="filter-min-rating"
                                 type="range"
                                 min={0}
                                 max={8.5}

@@ -100,9 +100,11 @@ export function MatchesView({
               : 'Zatím žádné matche'}
         </h2>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem', marginTop: 4 }}>
-          {room.matches.length > 0
+          {room.matches.length > 1
             ? 'Klepni na film pro detail, nebo nech vylosovat vítěze.'
-            : 'Vrať se ke swipování a vyber si něco na večer.'}
+            : room.matches.length === 1
+              ? 'Klepni na film pro detail.'
+              : 'Vrať se ke swipování a vyber si něco na večer.'}
         </p>
       </div>
 
@@ -208,9 +210,13 @@ export function MatchesView({
           >
             <IconFilm size={24} />
           </div>
-          <div style={{ fontWeight: 600, fontSize: '1rem' }}>Žádné shody zatím</div>
+          <div style={{ fontWeight: 600, fontSize: '1rem' }}>
+            {room.solo ? 'Zatím žádné vybrané tipy' : 'Žádné shody zatím'}
+          </div>
           <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', maxWidth: 260 }}>
-            Pokračuj ve swipování. Jakmile se s partnerem potkáte na stejném titulu, objeví se tady.
+            {room.solo
+              ? 'Pokračuj ve swipování. Tituly, které označíš jako Chci vidět, se objeví tady.'
+              : 'Pokračuj ve swipování. Jakmile se s partnerem potkáte na stejném titulu, objeví se tady.'}
           </p>
         </div>
       ) : (
@@ -345,7 +351,7 @@ export function MatchesView({
           </motion.button>
           <motion.button whileTap={{ scale: 0.98 }} className="btn-secondary" onClick={onLeave}>
             <IconRotateCcw size={18} />
-            Nová místnost
+            {room.solo ? 'Nový výběr' : 'Nová místnost'}
           </motion.button>
         </div>
       </div>

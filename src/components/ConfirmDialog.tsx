@@ -45,6 +45,8 @@ export function ConfirmDialog({
           onClick={onCancel}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
             initial={{ y: 32, opacity: 0, scale: 0.96 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 24, opacity: 0, scale: 0.96 }}
